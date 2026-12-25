@@ -22,6 +22,12 @@ Cloud の容量・Network・Setup・MCP の対応は実際の環境で確認す�
 
 OS/Architecture、CPU/Memory/Disk、Clone 状態、Git status/HEAD、Rust/Cargo/Git の有無、Network 設定を確認する。失敗時は実際のエラーを報告。依存導入、Git 変更、環境公開はこの Gate の対象外。
 
+### Gate 0 で止まったとき
+
+- **接続前**に停止した場合は、発生時刻とタイムゾーン、選択した環境・ブランチ、画面で確認できたエラーを残す。設定上のブランチと実際の HEAD を区別し、確認できなかった項目は未確認とする。
+- **接続後**は対象 Repository と HEAD を照合し、取得状態、ツールの有無、実際に失敗した操作を分ける。調査だけの依頼では環境の作り直しや依存追加に進まない。ログを共有する場合は認証情報や非公開の識別子を除く。
+- **再試行**では同じ条件で止まった箇所を確認し、条件を変えた場合は差分を記録する。復旧しても原因を特定できなければその旨を残す。接続できた時点で残りの Gate 0 項目を確認し、未実行の Goal A・B を完了扱いしない。
+
 ### Goal A：Harness Setup
 
 Gate 0 成功後、ユーザーの着手指示に従って AGENTS.md と既存設定を確認する。[外部 Tool 方針](third-party-tools.md) に従い検査・License 確認を通過した候補のみ Project Scope へ導入する。Cloud 上の Skill/MCP 利用可否を実測する。
